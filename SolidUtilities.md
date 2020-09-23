@@ -34,10 +34,62 @@ Determines if the numbers are equal with a certain tolerance.
 
 Whether numbers are equal with tolerance.
 
+#### Example
+
+
+```
+if (contentHeight.ApproximatelyEquals(position.height))
+    return true;
+```
+
+
 
 ## RectExtensions
 
 Different useful extensions for <a href="#unityengine.rect">UnityEngine.Rect</a>
+
+### AddHorizontalPadding(rect, leftPadding, rightPadding)
+
+Creates padding to the left and right of a rectangle by narrowing it down.
+
+| Name | Description |
+| ---- | ----------- |
+| rect | *UnityEngine.Rect*<br>The bigger rect to create padding for. |
+| leftPadding | *System.Single*<br>Width of the left padding in pixels. |
+| rightPadding | *System.Single*<br>Width of the right padding in pixels. |
+
+#### Returns
+
+The smaller rect that appeared after creating paddings.
+
+#### Example
+
+
+```
+Rect innerToolbarArea = outerToolbarArea.AddHorizontalPadding(10f, 2f);
+```
+
+
+### AlignMiddleVertically(rect, height)
+
+Places a rect with a smaller height vertically in the middle of a bigger rect.
+
+| Name | Description |
+| ---- | ----------- |
+| rect | *UnityEngine.Rect*<br>The bigger rect. |
+| height | *System.Single*<br>The height of a smaller rect. |
+
+#### Returns
+
+The smaller rect with a given height that was aligned vertically in the middle of a bigger rect.
+
+#### Example
+
+
+```
+Rect innerToolbarArea = outerToolbarArea.AlignMiddleVertically(DropdownStyle.LabelHeight);
+```
+
 
 ### CutVertically(originalRect, cutDistance, fromRightBorder)
 
@@ -53,6 +105,14 @@ Cuts a big rect into two smaller ones by placing a vertical cut at cutDistance f
 
 Left and right rects that appeared after the cut.
 
+#### Example
+
+
+```
+(Rect searchFieldArea, Rect buttonArea) = innerToolbarArea.CutVertically(DropdownStyle.IconSize, true);
+```
+
+
 ### RoundUpCoordinates(rect)
 
 Rounds up x, y, width, and height of the rect.
@@ -61,10 +121,35 @@ Rounds up x, y, width, and height of the rect.
 | ---- | ----------- |
 | rect | *UnityEngine.Rect@*<br>Rect to round coordinates for. |
 
+#### Example
+
+
+```
+popupArea.RoundUpCoordinates();
+```
+
+
 
 ## Texture2DExtensions
 
 Different useful extensions for <a href="#unityengine.texture2d">UnityEngine.Texture2D</a>
+
+### Draw(texture, rect)
+
+Draws the texture in a given rect.
+
+| Name | Description |
+| ---- | ----------- |
+| texture | *UnityEngine.Texture2D*<br>The texture to draw. |
+| rect | *UnityEngine.Rect*<br>Rectangle in which to draw the texture. |
+
+#### Example
+
+
+```
+tintedIcon.Draw(triangleRect);
+```
+
 
 ### Rotate(texture, clockwise)
 
@@ -78,6 +163,14 @@ Rotates the input texture by 90 degrees and returns the new rotated texture.
 #### Returns
 
 The rotated texture.
+
+#### Example
+
+
+```
+EditorIcon TriangleDown = new EditorIcon(Database.TriangleRight.Rotate());
+```
+
 
 
 ## FuzzySearch
@@ -98,6 +191,23 @@ Determines if an item should be included in the search result and outputs its sc
 
 Whether to include the result in the list.
 
+#### Example
+
+
+```
+EnumerateTree()
+    .Where(node => node.Type != null)
+    .Select(node =>
+    {
+        bool includeInSearch = FuzzySearch.CanBeIncluded(_searchString, node.FullTypeName, out int score);
+        return new { score, item = node, include = includeInSearch };
+    })
+    .Where(x => x.include)
+    .OrderByDescending(x => x.score)
+    .Select(x => x.item));
+```
+
+
 
 ## SerializableDictionary\`2
 
@@ -112,6 +222,17 @@ Dictionary that can be serialized by Unity and shown in the inspector.
 
 This is a fork of https://github.com/azixMcAze/Unity-SerializableDictionary. I cleaned it up and refactored a bit.
 
+#### Example
+
+
+```
+public class Animals : MonoBehaviour
+{
+    [SerializeField] private SerializableDictionary<string, Animal> _animals;
+}
+```
+
+
 
 ## Timer
 
@@ -125,3 +246,14 @@ Log time in ms the action took.
 | ---- | ----------- |
 | actionName | *System.String*<br>Name of the action which execution is measured. |
 | action | *System.Action*<br>Action to execute. |
+
+#### Example
+
+
+```
+LogTime("Show popup", () =>
+{
+    var dropdownWindow = new DropdownWindow(rect);
+    dropdownWindow.ShowInPopup();
+});
+```
