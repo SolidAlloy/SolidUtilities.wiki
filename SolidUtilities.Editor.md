@@ -27,6 +27,15 @@
 
 Collection of icons to use for creating custom inspectors and drawers. Icons can have different tints depending on their state: active, highlighted, etc.
 
+#### Example
+
+
+```
+var messageContent = new GUIContent(message, EditorIcons.Info);
+EditorIcon triangleIcon = Expanded ? EditorIcons.TriangleDown : EditorIcons.TriangleRight;
+```
+
+
 ### Database
 
 Scriptable object that holds references to textures, materials, and other resources used in <a href="#editoricons">EditorIcons</a>.
@@ -82,6 +91,14 @@ Get cached GUIContent or create a new one and cache it.
 
 GUIContent instance containing the text.
 
+#### Example
+
+
+```
+GUI.Label(placeHolderArea, ContentCache.GetItem(placeholder), PlaceholderStyle);
+```
+
+
 
 ## DrawHelper
 
@@ -99,6 +116,18 @@ Draws the close button.
 
 Whether the button was pressed.
 
+#### Example
+
+
+```
+if (DrawHelper.CloseButton(buttonRect))
+{
+    searchText = string.Empty;
+    GUI.FocusControl(null);
+}
+```
+
+
 ### DrawHorizontally(drawContent)
 
 Draws content in the horizontal direction.
@@ -106,6 +135,20 @@ Draws content in the horizontal direction.
 | Name | Description |
 | ---- | ----------- |
 | drawContent | *System.Action*<br>Action that draws the content. |
+
+#### Example
+
+
+```
+DrawHelper.DrawHorizontally(() =>
+{
+    selectedValue = DrawSelectorDropdownAndGetSelectedValue();
+
+    if (Event.current.type == EventType.Repaint)
+        DrawHamburgerMenuButton();
+});
+```
+
 
 ### DrawVertically(drawContent)
 
@@ -115,6 +158,17 @@ Draws content in the vertical direction.
 | ---- | ----------- |
 | drawContent | *System.Action*<br>Action that draws the content. |
 
+#### Example
+
+
+```
+DrawHelper.DrawVertically(() =>
+{
+    EditorDrawHelper.DrawInfoMessage("No types to select.");
+});
+```
+
+
 ### DrawVertically(style, drawContent)
 
 Draws content in the vertical direction.
@@ -123,6 +177,17 @@ Draws content in the vertical direction.
 | ---- | ----------- |
 | style | *UnityEngine.GUIStyle*<br>Style to draw the content with. |
 | drawContent | *System.Action*<br>Action that draws the content. |
+
+#### Example
+
+
+```
+DrawHelper.DrawVertically(DropdownStyle.NoPadding, () =>
+{
+    EditorDrawHelper.DrawInfoMessage("No types to select.");
+});
+```
+
 
 ### ExpandWidth(expand)
 
@@ -135,6 +200,17 @@ Draws content in the vertical direction.
 #### Returns
 
 <a href="#unityengine.guilayout.expandwidth(system.boolean)">UnityEngine.GUILayout.ExpandWidth(System.Boolean)</a> with the given expand bool.
+
+#### Example
+
+
+```
+EditorGUILayout.BeginHorizontal(
+    SearchToolbarStyle,
+    GUILayout.Height(toolbarHeight),
+    DrawHelper.ExpandWidth(false));
+```
+
 
 
 ## EditorDrawHelper
@@ -153,6 +229,17 @@ Draws content and checks if it was changed.
 
 Whether the content was changed.
 
+#### Example
+
+
+```
+bool changed = EditorDrawHelper.CheckIfChanged(() =>
+{
+    _searchString = DrawSearchField(innerToolbarArea, _searchString);
+});
+```
+
+
 ### ContentCache
 
 Cache that creates <a href="#unityengine.guicontent">UnityEngine.GUIContent</a> instances and keeps them, reducing the garbage collection overhead.
@@ -168,6 +255,14 @@ Draws borders with a given color and width around a rectangle.
 | color | *UnityEngine.Color*<br>Color of the borders. |
 | borderWidth | *System.Single*<br>Width of the borders. |
 
+#### Example
+
+
+```
+EditorDrawHelper.DrawBorders(position.width, position.height, DropdownStyle.BorderColor);
+```
+
+
 ### DrawInfoMessage(message)
 
 Shows the info message.
@@ -175,6 +270,14 @@ Shows the info message.
 | Name | Description |
 | ---- | ----------- |
 | message | *System.String*<br>The message to output. |
+
+#### Example
+
+
+```
+EditorDrawHelper.DrawInfoMessage("No types to select.");
+```
+
 
 ### DrawInScrollView(scrollPos, drawContent)
 
@@ -188,6 +291,18 @@ Draws content in an automatically laid out scroll view.
 #### Returns
 
 The new thumb position.
+
+#### Example
+
+
+```
+_thumbPos = EditorDrawHelper.DrawInScrollView(_thumbPos, () =>
+{
+    float contentHeight = EditorDrawHelper.DrawVertically(_selectionTree.Draw, _preventExpandingHeight,
+        DropdownStyle.BackgroundColor);
+});
+```
+
 
 ### DrawVertically(drawContent, option, backgroundColor)
 
@@ -203,6 +318,15 @@ Draws content in the vertical direction.
 
 Height of the vertical group rectangle.
 
+#### Example
+
+
+```
+float contentHeight = EditorDrawHelper.DrawVertically(_selectionTree.Draw, _preventExpandingHeight,
+    DropdownStyle.BackgroundColor);
+```
+
+
 ### DrawVertically(drawContent)
 
 Draws content in the vertical direction.
@@ -215,6 +339,18 @@ Draws content in the vertical direction.
 
 Rectangle of the vertical group.
 
+#### Example
+
+
+```
+Rect newWholeListRect = EditorDrawHelper.DrawVertically(() =>
+{
+    for (int index = 0; index < nodes.Count; ++index)
+        nodes[index].DrawSelfAndChildren(0, visibleRect);
+});
+```
+
+
 ### DrawVertically(drawContent)
 
 Draws content in the vertical direction.
@@ -222,6 +358,21 @@ Draws content in the vertical direction.
 | Name | Description |
 | ---- | ----------- |
 | drawContent | *System.Action{UnityEngine.Rect}*<br>Action that draws the content. |
+
+#### Example
+
+
+```
+EditorDrawHelper.DrawVertically(windowRect =>
+{
+    if (Event.current.type == EventType.Repaint)
+        _windowRect = windowRect;
+
+    for (int index = 0; index < nodes.Count; ++index)
+        nodes[index].DrawSelfAndChildren(0, visibleRect);
+});
+```
+
 
 ### DrawWithSearchToolbarStyle(drawToolbar, toolbarHeight)
 
@@ -231,6 +382,14 @@ Draws search toolbar with the search toolbar style.
 | ---- | ----------- |
 | drawToolbar | *System.Action*<br>Action that draws the toolbar. |
 | toolbarHeight | *System.Single*<br>Height of the toolbar. |
+
+#### Example
+
+
+```
+EditorDrawHelper.DrawWithSearchToolbarStyle(DrawSearchToolbar, DropdownStyle.SearchToolbarHeight);
+```
+
 
 ### FocusedTextField(rect, text, placeholder, style, controlName)
 
@@ -247,6 +406,15 @@ Draws a text field that is always focused.
 #### Returns
 
 The text that was written to the field.
+
+#### Example
+
+
+```
+searchText = EditorDrawHelper.FocusedTextField(searchFieldArea, searchText, "Search",
+                DropdownStyle.SearchToolbarStyle, _searchFieldControlName);
+```
+
 
 
 ## PopupHelper
@@ -269,6 +437,19 @@ Calculates recommended width for a popup window with a tree of items so that all
 
 The recommended width a popup window should have.
 
+#### Example
+
+
+```
+float windowWidth = PopupHelper.CalculatePopupWidth(
+    _selectionTree.SelectionPaths,
+    DropdownStyle.DefaultLabelStyle,
+    (int) DropdownStyle.GlobalOffset,
+    (int) DropdownStyle.IndentWidth,
+    false);
+```
+
+
 ### RightIndent
 
 This makes a little indent after the longest item so that it is readable.
@@ -286,6 +467,18 @@ Temporarily sets <a href="#unityengine.gl.srgbwrite">UnityEngine.GL.sRGBWrite</a
 | ---- | ----------- |
 | createTexture | *System.Action*<br>Action that creates a texture while <a href="#unityengine.gl.srgbwrite">UnityEngine.GL.sRGBWrite</a> is set to true. |
 
+#### Example
+
+
+```
+TextureHelper.WithSRGBWrite(() =>
+{
+    GL.Clear(false, true, new Color(1f, 1f, 1f, 0f));
+    Graphics.Blit(Default, temporary, material);
+});
+```
+
+
 ### WithTemporaryActiveTexture(width, height, depthBuffer, useTexture)
 
 Creates a temporary texture, sets it as active in <a href="#unityengine.rendertexture.active">UnityEngine.RenderTexture.active</a>, executes an action, then returns the previous active texture.
@@ -296,6 +489,17 @@ Creates a temporary texture, sets it as active in <a href="#unityengine.renderte
 | height | *System.Int32*<br>Height of the temporary texture in pixels. |
 | depthBuffer | *System.Int32*<br>Depth buffer of the temporary texture. |
 | useTexture | *System.Action{UnityEngine.RenderTexture}*<br>Action that uses the temporary texture. |
+
+#### Example
+
+
+```
+TextureHelper.WithTemporaryActiveTexture(icon.width, icon.height, 0, temporary =>
+{
+    Graphics.Blit(icon, temporary, material);
+});
+```
+
 
 ### WithTemporaryTexture(width, height, depthBuffer, useTexture)
 
@@ -308,7 +512,18 @@ Creates a temporary texture, executes an action that uses it, then removes it.
 | depthBuffer | *System.Int32*<br>Depth buffer of the temporary texture. |
 | useTexture | *System.Action{UnityEngine.RenderTexture}*<br>Action that uses the temporary texture. |
 
+#### Example
+
+
+```
+WithTemporaryTexture(icon.width, icon.height, 0, temporary =>
+{
+    Graphics.Blit(icon, temporary, material);
+});
+```
+
+
 
 ## SerializableDictionaryPropertyDrawer
 
-Property drawer of <a href="#solidutilities.serializablecollections.serializabledictionary\`2">SolidUtilities.SerializableCollections.SerializableDictionary\`2</a>.
+Property drawer for <a href="#solidutilities.serializablecollections.serializabledictionary\`2">SolidUtilities.SerializableCollections.SerializableDictionary\`2</a>.
