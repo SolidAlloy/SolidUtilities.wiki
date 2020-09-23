@@ -1,6 +1,6 @@
 Welcome to the SolidUtilities documentation!
 
-It was made possible thanks to [discosultan](https://github.com/discosultan) and its [Visual Studio XML documentation to Markdown converter](http://varus.io/vsdoc-2-md/).
+It was made possible thanks to [discosultan](https://github.com/discosultan) and his [Visual Studio XML documentation to Markdown converter](http://varus.io/vsdoc-2-md/).
 
 The package includes two assemblies:
 
