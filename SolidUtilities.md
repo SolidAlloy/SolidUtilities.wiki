@@ -6,10 +6,13 @@
 </tr>
 <tr>
 <td><a href="#texture2dextensions">Texture2DExtensions</a></td>
-<td><a href="#fuzzysearch">FuzzySearch</a></td>
+<td><a href="#typeextensions">TypeExtensions</a></td>
 </tr>
 <tr>
+<td><a href="#fuzzysearch">FuzzySearch</a></td>
 <td><a href="#serializabledictionary`2">SerializableDictionary`2</a></td>
+</tr>
+<tr>
 <td><a href="#timer">Timer</a></td>
 </tr>
 </tbody>
@@ -132,7 +135,7 @@ popupArea.RoundUpCoordinates();
 
 ## Texture2DExtensions
 
-Different useful extensions for <a href="#unityengine.texture2d">UnityEngine.Texture2D</a>
+Different useful extensions for <a href="#unityengine.texture2d">UnityEngine.Texture2D</a>.
 
 ### Draw(texture, rect)
 
@@ -171,6 +174,31 @@ The rotated texture.
 EditorIcon TriangleDown = new EditorIcon(Database.TriangleRight.Rotate());
 ```
 
+
+## TypeExtensions
+
+Different useful extensions for <a href="#system.type">System.Type</a>.
+
+### GetFieldAtPath(parentType, path)
+
+Finds a field recursively in the fields of a class.
+
+| Name | Description |
+| ---- | ----------- |
+| parentType | *System.Type*<br>The class type to start the search from. |
+| path | *System.String*<br>The path to a field, separated by dot. |
+
+#### Returns
+
+Field info if the field is found, and null if not.
+
+#### Example
+
+
+```
+FieldInfo nestedField = targetType.GetFieldAtPath("parentField.nestedField");
+Debug.Log((string)nestedField.GetValue(obj));
+```
 
 
 ## FuzzySearch
