@@ -1,26 +1,58 @@
 <table>
 <tbody>
 <tr>
+<td><a href="#childproperties">ChildProperties</a></td>
 <td><a href="#editoricons">EditorIcons</a></td>
+</tr>
+<tr>
 <td><a href="#editoricon">EditorIcon</a></td>
-</tr>
-<tr>
 <td><a href="#editoriconsdatabase">EditorIconsDatabase</a></td>
+</tr>
+<tr>
+<td><a href="#propertydrawerextensions">PropertyDrawerExtensions</a></td>
+<td><a href="#serializedpropertyextensions">SerializedPropertyExtensions</a></td>
+</tr>
+<tr>
 <td><a href="#contentcache">ContentCache</a></td>
-</tr>
-<tr>
 <td><a href="#drawhelper">DrawHelper</a></td>
+</tr>
+<tr>
 <td><a href="#editordrawhelper">EditorDrawHelper</a></td>
-</tr>
-<tr>
 <td><a href="#popuphelper">PopupHelper</a></td>
-<td><a href="#texturehelper">TextureHelper</a></td>
 </tr>
 <tr>
+<td><a href="#texturehelper">TextureHelper</a></td>
 <td><a href="#serializabledictionarypropertydrawer">SerializableDictionaryPropertyDrawer</a></td>
 </tr>
 </tbody>
 </table>
+
+
+## ChildProperties
+
+Allows iterating over child properties of a serialized object without entering nested properties.
+
+#### Example
+
+
+```
+var childProperties = new ChildProperties(serializedObject, true);
+foreach (var child in childProperties)
+{
+    FieldInfo field = targetType.GetFieldAtPath(child.propertyPath);
+    Draw(field);
+}
+```
+
+
+### Constructor(parentObject, enterChildren)
+
+Initializes a new instance of the <a href="#childproperties">ChildProperties</a> class.
+
+| Name | Description |
+| ---- | ----------- |
+| parentObject | *UnityEditor.SerializedObject*<br>The parent serialized object which child properties you want to inspect. |
+| enterChildren | *System.Boolean*<br>Whether to iterate through child properties recursively. |
 
 
 ## EditorIcons
@@ -73,6 +105,71 @@ Icon with the highlighted state tint.
 ## EditorIconsDatabase
 
 Scriptable object that holds references to resources needed for <a href="#solidutilities.editor.editoricons">SolidUtilities.Editor.EditorIcons</a>. With this database, we only need to know a GUID of the scriptable object instead of GUIDS or paths to all the resources used in <a href="#solidutilities.editor.editoricons">SolidUtilities.Editor.EditorIcons</a>.
+
+
+## PropertyDrawerExtensions
+
+Different useful extensions for <a href="#unityeditor.propertydrawer">UnityEditor.PropertyDrawer</a>.
+
+### SetAttribute(drawer, attribute)
+
+Sets an attribute manually for a PropertyDrawer. This makes PropertyDrawer think a field it represents has a certain attribute.
+
+| Name | Description |
+| ---- | ----------- |
+| drawer | *UnityEditor.PropertyDrawer*<br>The property drawer to set an attribute for. |
+| attribute | *UnityEngine.PropertyAttribute*<br>The attribute to set. |
+
+#### Example
+
+
+```
+var fieldDrawer = new TypeReferencePropertyDrawer();
+var typeOptionsAttribute = (TypeOptionsAttribute) Attribute.GetCustomAttribute(field, typeof(TypeOptionsAttribute));
+if (typeOptionsAttribute != null)
+    fieldDrawer.SetAttribute(typeOptionsAttribute);
+            
+fieldDrawer.OnGUI(typeRefArea, _property, _label);
+
+```
+
+
+### SetFieldInfo(drawer, fieldInfo)
+
+Set fieldInfo for a PropertyDrawer. Unity fills FieldInfo automatically for the PropertyDrawer instances it creates, but if you create a PropertyDrawer instance manually, you have to fill the FieldInfo yourself.
+
+| Name | Description |
+| ---- | ----------- |
+| drawer | *UnityEditor.PropertyDrawer*<br>The property drawer to set FieldInfo for. |
+| fieldInfo | *System.Reflection.FieldInfo*<br>The FieldInfo to set. |
+
+#### Example
+
+
+```
+var fieldDrawer = new TypeReferencePropertyDrawer();
+fieldDrawer.SetFieldInfo(field);
+fieldDrawer.OnGUI(typeRefArea, _property, _label);
+
+```
+
+
+
+## SerializedPropertyExtensions
+
+Different useful extensions for <a href="#unityeditor.serializedproperty">UnityEditor.SerializedProperty</a>.
+
+### IsBuiltIn(property)
+
+Checks whether the serialized property is built-in. <a href="#unityeditor.serializedobject">UnityEditor.SerializedObject</a> has a lot of built-in properties and we are often interested only in the custom ones.
+
+| Name | Description |
+| ---- | ----------- |
+| property | *UnityEditor.SerializedProperty*<br>The property to check. |
+
+#### Returns
+
+Whether the property is built-in.
 
 
 ## ContentCache
@@ -526,4 +623,4 @@ WithTemporaryTexture(icon.width, icon.height, 0, temporary =>
 
 ## SerializableDictionaryPropertyDrawer
 
-Property drawer for <a href="#solidutilities.serializablecollections.serializabledictionary\`2">SolidUtilities.SerializableCollections.SerializableDictionary\`2</a>.
+Property drawer for <a href="#solidutilities.serializablecollections.serializabledictionary`2">SolidUtilities.SerializableCollections.SerializableDictionary`2</a>.
