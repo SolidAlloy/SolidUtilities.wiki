@@ -13,7 +13,7 @@
 <td><a href="#fuzzysearch">FuzzySearch</a></td>
 </tr>
 <tr>
-<td><a href="#serializabledictionary`2">SerializableDictionary`2</a></td>
+<td><a href="#serializabledictionary\`2">SerializableDictionary`2</a></td>
 <td><a href="#timer">Timer</a></td>
 </tr>
 </tbody>
@@ -351,7 +351,7 @@ EnumerateTree()
 
 ## SerializableDictionary\`2
 
-Dictionary that can be serialized by Unity and shown in the inspector.
+A dictionary that can be serialized by Unity and shown in the inspector.
 
 #### Type Parameters
 
