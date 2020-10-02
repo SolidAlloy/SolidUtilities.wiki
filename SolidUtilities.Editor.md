@@ -513,6 +513,24 @@ searchText = EditorDrawHelper.FocusedTextField(searchFieldArea, searchText, "Sea
 ```
 
 
+### WhileShowingMixedValue(showMixedValue, drawAction)
+
+Sets <a href="#unityeditor.editorgui.showmixedvalue">UnityEditor.EditorGUI.showMixedValue</a> to the needed value temporarily and draws the content.
+
+| Name | Description |
+| ---- | ----------- |
+| showMixedValue | *System.Boolean*<br>Whether to show mixed value. |
+| drawAction | *System.Action*<br>The action to draw content while <a href="#unityeditor.editorgui.showmixedvalue">UnityEditor.EditorGUI.showMixedValue</a> is set to showMixedValue. |
+
+#### Example
+
+
+```
+EditorDrawHelper.WhileShowingMixedValue(
+	_serializedTypeRef.TypeNameHasMultipleDifferentValues,
+	DrawTypeSelectionControl);
+```
+
 
 ## PopupHelper
 
