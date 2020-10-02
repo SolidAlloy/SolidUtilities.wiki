@@ -2,17 +2,18 @@
 <tbody>
 <tr>
 <td><a href="#floatextensions">FloatExtensions</a></td>
+<td><a href="#objectextensions">ObjectExtensions</a></td>
+</tr>
+<tr>
 <td><a href="#rectextensions">RectExtensions</a></td>
-</tr>
-<tr>
 <td><a href="#texture2dextensions">Texture2DExtensions</a></td>
+</tr>
+<tr>
 <td><a href="#typeextensions">TypeExtensions</a></td>
-</tr>
-<tr>
 <td><a href="#fuzzysearch">FuzzySearch</a></td>
-<td><a href="#serializabledictionary`2">SerializableDictionary`2</a></td>
 </tr>
 <tr>
+<td><a href="#serializabledictionary`2">SerializableDictionary`2</a></td>
 <td><a href="#timer">Timer</a></td>
 </tr>
 </tbody>
@@ -45,6 +46,26 @@ if (contentHeight.ApproximatelyEquals(position.height))
     return true;
 ```
 
+
+## ObjectExtensions
+
+Different useful extensions for <a href="#system.object">System.Object</a>.
+
+### CastOrDefault\`\`1(obj)
+
+Casts obj to T or returns a default instance of T if the cast fails.
+
+| Name | Description |
+| ---- | ----------- |
+| obj | *System.Object*<br>The object to cast. |
+
+#### Type Parameters
+
+- T - The type to cast to.
+
+#### Returns
+
+The cast object of type T or default instance.
 
 
 ## RectExtensions
@@ -198,6 +219,97 @@ Field info if the field is found, and null if not.
 ```
 FieldInfo nestedField = targetType.GetFieldAtPath("parentField.nestedField");
 Debug.Log((string)nestedField.GetValue(obj));
+```
+
+
+### GetSerializedFields(type)
+
+Collects all the serializable fields of a class: private ones with SerializeField attribute and public ones.
+
+| Name | Description |
+| ---- | ----------- |
+| type | *System.Type*<br>Class type to collect the fields from. |
+
+#### Returns
+
+Collection of the serializable fields of a class.
+
+#### Example
+
+
+```
+var fields = objectType.GetSerializedFields();
+foreach (var field in fields)
+{
+	string fieldLabel = ObjectNames.NicifyVariableName(field.Name);
+	object fieldValue = field.GetValue(serializedObject);
+	object newValue = DrawField(fieldLabel, fieldValue);
+	field.SetValue(serializedObject, newValue);
+}
+```
+
+
+### InheritsFrom(typeToCheck, baseType)
+
+Checks whether the type inherits from the base type.
+
+| Name | Description |
+| ---- | ----------- |
+| typeToCheck | *System.Type*<br>The type to check. |
+| baseType | *System.Type*<br>The base type to check inheritance from. It can be a generic type without the type parameter. |
+
+#### Returns
+
+Whether typeToCheck> inherits baseType.
+
+#### Example
+
+
+```
+class Base<T> { }
+class IntDerivative : Base<int> { }
+
+bool isAssignableWithTypeParam = typeof(typeof(Base<int>).IsAssignableFrom(IntDerivative)); // true
+bool isAssignableWithoutTypeParam = typeof(typeof(Base<>)).IsAssignableFrom(IntDerivative); // false
+bool inherits = typeof(IntDerivative).Inherits(typeof(Base<>)); // true
+```
+
+
+### IsNullable(type)
+
+Checks whether the type is nullable.
+
+| Name | Description |
+| ---- | ----------- |
+| type | *System.Type*<br>The type to check. |
+
+#### Returns
+
+True if the type is nullable.
+
+### IsSubclassOfRawGeneric(typeToCheck, generic)
+
+Checks whether the type is derivative of a generic class without specifying its type parameter.
+
+| Name | Description |
+| ---- | ----------- |
+| typeToCheck | *System.Type*<br>The type to check. |
+| generic | *System.Type*<br>The generic class without type parameter. |
+
+#### Returns
+
+True if the type is a subclass of the generic class.
+
+#### Example
+
+
+```
+class Base<T> { }
+class IntDerivative : Base<int> { }
+class StringDerivative : Base<string> { }
+
+bool intIsSubclass = typeof(IntDerivative).IsSubclassOfRawGeneric(typeof(Base<>)); // true
+bool stringIsSubclass = typeof(StringDerivative).IsSubclassOfRawGeneric(typeof(Base<>)); // true
 ```
 
 
