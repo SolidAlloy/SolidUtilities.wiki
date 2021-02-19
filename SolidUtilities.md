@@ -1,5 +1,3 @@
-# SolidUtilities
-
 # All types
 
 |                                                              |                                                              |                                                              |
